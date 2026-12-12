@@ -1,9 +1,9 @@
 ---
-name: sketch-to-ground-truth
+name: sketch-to-scale
 description: Give a 3D model made from sketches (for example the GLB from sketch-to-3d) a real-world size in metres and report its measurements. Use when the user wants a generated character at true scale, has a reference object of known size drawn in the sketch (banana, door, coin), or knows the character's height (e.g. 165 cm), or asks for height, shoulder, hip or head measurements of a sketch-derived model.
 ---
 
-# sketch-to-ground-truth
+# sketch-to-scale
 
 Depth models give only *relative* depth, so a model built from sketches has arbitrary size. This skill fixes the size from something real. There are exactly two valid sources:
 
@@ -18,13 +18,13 @@ Needs Python 3 with `trimesh numpy pillow` (`pip install -r requirements.txt`). 
 
 ```bash
 # (b) known height
-python scripts/ground_truth.py model.glb --height-cm 165 --out out
+python scripts/sketch_to_scale.py model.glb --height-cm 165 --out out
 
 # (a) reference drawn in the sketch: banana, box around it in pixels of the same view
-python scripts/ground_truth.py model.glb --view front.png --ref banana --ref-box 580,1180,716,1209 --out out
+python scripts/sketch_to_scale.py model.glb --view front.png --ref banana --ref-box 580,1180,716,1209 --out out
 
 # optional: a mask instead of a box, a custom size, a real-size model for a visual check
-python scripts/ground_truth.py model.glb --view front.png --ref-cm 12 --ref-axis height --ref-mask can.png --ref-model can --out out
+python scripts/sketch_to_scale.py model.glb --view front.png --ref-cm 12 --ref-axis height --ref-mask can.png --ref-model can --out out
 ```
 
 Outputs in `--out`: `scaled.glb` (metres, Y-up, feet on y=0, centred), `measurements.json`, `measurements.txt`, and `ref_check.glb` when `--ref-model` is set. The script prints one summary line; read the files for detail.

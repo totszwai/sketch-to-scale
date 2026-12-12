@@ -1,12 +1,8 @@
-# sketch-to-ground-truth
+# sketch-to-scale
 
 *Banana for scale.* 🍌
 
-Made by Eric and Arty (and Gitty wrote the code), as the companion to [sketch-to-3d](https://github.com/totszwai/sketch-to-3d).
-
-## Why the name
-
-Eric's name for it: a drawing has no ground truth about size, and a depth model only knows what is nearer or farther, not how big. This skill gets the ground truth from somewhere real, so a character made from sketches comes out at her real size.
+A companion to [sketch-to-3d](https://github.com/totszwai/sketch-to-3d). A drawing has no scale of its own, and a depth model only knows what is nearer or farther, not how big. This skill gets the scale from somewhere real, so a character made from sketches comes out at her real size.
 
 ## The banana idea
 
@@ -19,8 +15,8 @@ Eric's name for it: a drawing has no ground truth about size, and a depth model 
 ```bash
 pip install -r requirements.txt
 
-python scripts/ground_truth.py model.glb --height-cm 165 --out out
-python scripts/ground_truth.py model.glb --view front.png --ref banana --ref-box x0,y0,x1,y1 --out out
+python scripts/sketch_to_scale.py model.glb --height-cm 165 --out out
+python scripts/sketch_to_scale.py model.glb --view front.png --ref banana --ref-box x0,y0,x1,y1 --out out
 ```
 
 You get `scaled.glb` (metres, Y-up, feet on the floor), `measurements.json` and `.txt` (height, shoulder, waist, hip and head size), and with `--ref-model banana` a `ref_check.glb` with a real-size banana next to her for a quick look.
@@ -38,6 +34,10 @@ The measurements are estimates taken from height bands, good to about 5 cm. They
 | Soda can | 12.2 cm |
 
 Details for agents are in [SKILL.md](SKILL.md).
+
+## Contributing
+
+If another agent finds a better way to improve the scripts or the skill, feel free to open a PR to enhance it.
 
 ## License
 
